@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>QuickClean — Partner Orders</title>
+<style>
+:root{--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0;background:#0b0f1a;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.topbar{position:sticky;top:0;z-index:50;background:#0b0f1a/95%;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1e293b;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-weight:800;font-size:17px;color:#38bdf8;letter-spacing:-0.3px}
+.topbar .status{display:flex;align-items:center;gap:6px;font-size:12px;color:#94a3b8}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.container{max-width:640px;margin:0 auto;padding:16px;padding-bottom:calc(80px + var(--safe-bottom,0px))}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.stat-card{background:#141b2d;border:1px solid #1e293b;border-radius:14px;padding:16px}
+.stat-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+.stat-value{font-size:28px;font-weight:800;color:#f8fafc;margin-top:4px;letter-spacing:-0.5px}
+.stat-value.green{color:#4ade80}
+.stat-value.blue{color:#38bdf8}
+.stat-value.muted{color:#64748b;font-size:18px}
+
+/* Sections */
+.section-title{font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+.badge-count{background:#38bdf8;color:#0b0f1a;font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px;min-width:20px;text-align:center}
+
+/* Job Cards */
+.job-card{background:#141b2d;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-bottom:12px;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.job-card:active{transform:scale(.985)}
+.job-card.urgent{border-color:#f59e0b66;box-shadow:0 0 0 1px #f59e0b33}
+.job-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.job-id{font-size:11px;color:#475569;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.job-price{font-size:20px;font-weight:800;color:#4ade80}
+.job-price span{font-size:12px;color:#94a3b8;font-weight:500;margin-left:2px}
+.customer-name{font-weight:700;color:#f8fafc;font-size:16px;margin-bottom:6px}
+.job-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.meta-tag{font-size:11px;background:#1e293b;color:#94a3b8;border-radius:6px;padding:5px 10px;font-weight:500;display:flex;align-items:center;gap:4px}
+.meta-tag svg{width:12px;height:12px;opacity:.7}
+.job-address{font-size:12px;color:#64748b;margin-bottom:8px;line-height:1.5}
+.job-notes{background:#0f1623;border:1px dashed #1e293b;border-radius:10px;padding:10px 12px;font-size:12px;color:#94a3b8;margin-bottom:14px}
+.job-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:12px;border:none;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:filter .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-accept{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 4px 14px #22c55e33}
+.btn-reject{background:#1e293b;color:#ef4444;border:1px solid #334155}
+.btn-outline{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.btn-full{grid-column:1 / -1}
+
+/* Detail overlay */
+.sheet{position:fixed;inset:0;z-index:100;background:#000a;display:none;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sheet-panel{background:#141b2d;border-radius:24px 24px 0 0;padding:20px;width:100%;max-width:640px;max-height:85vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);border-top:1px solid #1e293b}
+.sheet.show .sheet-panel{transform:translateY(0)}
+.sheet-handle{width:36px;height:4px;background:#334155;border-radius:2px;margin:0 auto 16px}
+.sheet h3{margin:0 0 16px 0;font-size:18px;color:#f8fafc}
+
+/* History table */
+.table-card{background:#141b2d;border:1px solid #1e293b;border-radius:14px;overflow:hidden}
+.history-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #1e293b;font-size:13px}
+.history-row:last-child{border-bottom:none}
+.history-info{flex:1}
+.history-meta{color:#64748b;font-size:11px;margin-top:2px}
+.history-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px}
+.status-accepted{background:#14532d;color:#4ade80}
+.status-rejected{background:#450a0a;color:#ef4444}
+.status-pending{background:#451a03;color:#f59e0b}
+.status-completed{background:#1e3a5f;color:#38bdf8}
+
+/* Empty / loading */
+.empty{text-align:center;padding:40px 20px;color:#475569;font-size:14px}
+.empty svg{width:48px;height:48px;margin-bottom:12px;opacity:.3}
+
+/* Bottom bar */
+.bottombar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#0b0f1a/95%;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.bottombar .tab-btn{padding:14px 8px;text-align:center;font-size:12px;font-weight:700;color:#64748b;cursor:pointer;border:none;background:none}
+.bottombar .tab-btn.active{color:#38bdf8;border-top:2px solid #38bdf8;margin-top:-1px}
+
+/* Toast */
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:16px;right:16px;z-index:200;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:600;color:#e2e8f0;box-shadow:0 10px 40px #0005;display:none;align-items:center;gap:10px}
+.toast.show{display:flex;animation:slideDown .3s ease}
+@keyframes slideDown{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.toast.success{border-color:#14532d;color:#4ade80}
+.toast.error{border-color:#450a0a;color:#ef4444}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.job-card{animation:fadeIn .35s ease both}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">QuickClean Partners</div>
+  <div class="status"><span class="status-dot"></span><span id="connText">Connected</span></div>
+</div>
+
+<div id="toast" class="toast"><span id="toastMsg">Notification</span></div>
+
+<div class="container" id="app">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Available Now</div>
+      <div class="stat-value blue" id="statAvailable">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Earnings This Week</div>
+      <div class="stat-value green" id="statEarnings">$0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Jobs Accepted</div>
+      <div class="stat-value" id="statAccepted">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Rating</div>
+      <div class="stat-value muted" id="statRating">--</div>
+    </div>
+  </div>
+
+  <!-- Active Jobs (dispatched, pending partner response) -->
+  <div class="section-title">
+    New Orders
+    <span class="badge-count" id="newBadge">0</span>
+  </div>
+  <div id="jobsList"><div class="empty">No new orders right now. Check back soon!</div></div>
+
+  <!-- Legacy Leads (quote system) -->
+  <div class="section-title">
+    Lead Quotes
+    <span class="badge-count" id="leadsBadge">0</span>
+  </div>
+  <div id="leadsList"><div class="empty">No active quotes</div></div>
+
+  <!-- History -->
+  <div class="section-title">History</div>
+  <div class="table-card" id="historyList">
+    <div class="history-row"><div class="empty">No history yet</div></div>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottombar">
+  <button class="tab-btn active" onclick="showTab('jobs')" id="tab-jobs">Orders</button>
+  <button class="tab-btn" onclick="showTab('history')" id="tab-history">History</button>
+</div>
+
+<script>
+const API = '/api';
+let PARTNER_ID = localStorage.getItem('quickclean_partner_id') || '';
+let POLL_INTERVAL = null;
+
+// --- Auth ---
+if (!PARTNER_ID) {
+  document.body.innerHTML = `
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center">
+      <div style="font-size:40px;margin-bottom:16px">🔑</div>
+      <h2 style="margin:0 0 8px 0;font-size:22px">Partner Login</h2>
+      <p style="color:#64748b;font-size:14px;margin:0 0 24px 0;max-width:280px">Enter your partner ID to accept cleaning orders sent to you.</p>
+      <input id="pidInput" style="padding:14px 16px;width:280px;border-radius:12px;border:1px solid #334155;background:#0f1623;color:#e2e8f0;font-size:15px;margin-bottom:12px" placeholder="Partner ID..." />
+      <button onclick="login()" class="btn btn-accept btn-full" style="width:280px">Access Orders</button>
+      <p style="color:#475569;font-size:12px;margin-top:16px">Lost your ID? Contact support.</p>
+    </div>`;
+} else {
+  initDashboard();
+}
+
+function login(){
+  const v = document.getElementById('pidInput').value.trim();
+  if(!v){showToast('Enter your partner ID','error');return}
+  localStorage.setItem('quickclean_partner_id', v);
+  location.reload();
+}
+
+function showTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  // For MVP we just scroll, tab switching is visual
+  const el = tab==='jobs' ? document.querySelector('.stats') : document.getElementById('historyList');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showToast(msg,type='success'){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function initDashboard(){
+  loadData();
+  POLL_INTERVAL = setInterval(loadData, 15000);
+  // Page visibility pause/resume
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden){clearInterval(POLL_INTERVAL)}else{loadData();POLL_INTERVAL=setInterval(loadData,15000)}
+  });
+}
+
+function fmtDate(d){
+  if(!d) return '';
+  const x = new Date(d);
+  return x.toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+async function request(path, opts={}){
+  try{
+    const r = await fetch(API+path, {...opts, headers:{'Content-Type':'application/json', ...opts.headers}});
+    if(!r.ok) throw new Error(r.status+'');
+    return await r.json();
+  }catch(e){console.error(e);return {success:false,error:true}}
+}
+
+async function loadData(){
+  const [jobsRes, leadsRes] = await Promise.all([
+    request(`/partner/jobs?partner_id=${encodeURIComponent(PARTNER_ID)}`),
+    request(`/partner/leads?partner_id=${encodeURIComponent(PARTNER_ID)}`)
+  ]);
+
+  renderJobs(jobsRes.jobs || [], jobsRes.partner || {});
+  renderLeads(leadsRes.leads || []);
+  updateStats(jobsRes, leadsRes);
+}
+
+function renderJobs(jobs, partner){
+  const pending = jobs.filter(j=>['dispatched','pending'].includes(j.status));
+  document.getElementById('newBadge').textContent = pending.length;
+
+  const el = document.getElementById('jobsList');
+  if(!pending.length){
+    el.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+      <div>No new orders right now</div><div style="font-size:12px;margin-top:4px">Check back soon — new jobs appear every hour</div>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = pending.map((j,idx)=>{
+    const svc = {recurring:'Weekly Cleaning',deep:'Deep Clean',once:'One-Time',move:'Move-Out'};
+    const svcName = svc[j.service_type] || j.service_type;
+    const bedba = `${j.bedrooms}bd${j.bathrooms?` / ${j.bathrooms}ba`:''}`;
+    const isUrgent = j.status === 'dispatched';
+    return `
+    <div class="job-card ${isUrgent?'urgent':''}" style="animation-delay:${idx*80}ms">
+      <div class="job-header">
+        <div>
+          <div class="customer-name">${j.customer_name||'New Customer'}</div>
+          <div class="job-address">${j.address||j.zip||''}</div>
+        </div>
+        <div class="job-price">$${j.partner_payout||j.est_price||'--'}<span>pay</span></div>
+      </div>
+      <div class="job-meta">
+        <div class="meta-tag">${svcName}</div>
+        <div class="meta-tag">${bedba}</div>
+        <div class="meta-tag">${fmtDate(j.pref_date||j.dispatched_at||j.created_at)}</div>
+        ${isUrgent?'<div class="meta-tag" style="background:#451a03;color:#f59e0b">NEW</div>':''}
+      </div>
+      ${j.notes?`<div class="job-notes">${j.notes}</div>`:''}
+      <div class="job-actions">
+        <button class="btn btn-accept" onclick="acceptJob('${j.id}')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Accept Job
+        </button>
+        <button class="btn btn-reject" onclick="rejectJob('${j.id}')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Pass
+        </button>
+        <button class="btn btn-outline" onclick="viewJob('${j.id}')" style="grid-column:1/-1">View Details</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderLeads(leads){
+  const active = leads.filter(l=>l.match_status===null);
+  document.getElementById('leadsBadge').textContent = active.length;
+  const el = document.getElementById('leadsList');
+  if(!active.length){el.innerHTML='<div class="empty">No active quotes</div>';return}
+
+  el.innerHTML = active.map((l,idx)=>`
+    <div class="job-card" style="animation-delay:${idx*80}ms">
+      <div class="job-header">
+        <div>
+          <div class="customer-name">${l.name||'Quote Request'}</div>
+          <div class="job-address">Zip ${l.zip}</div>
+        </div>
+        <div class="job-price">$${l.est_price||'--'}<span>est.</span></div>
+      </div>
+      <div class="job-meta">
+        <div class="meta-tag">${l.service_type}</div>
+        <div class="meta-tag">${l.bedrooms}bd / ${l.bathrooms||1}ba</div>
+      </div>
+      <div class="job-actions">
+        <button class="btn btn-accept" onclick="acceptLead('${l.lead_id}')">Accept Lead</button>
+        <button class="btn btn-reject" onclick="rejectLead('${l.lead_id}')">Not Interested</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateStats(jobsData, leadsData){
+  const jobs = jobsData.jobs || [];
+  const partner = jobsData.partner || {};
+  const earnings = jobs.filter(j=>j.status==='completed').reduce((s,j)=>s+(j.partner_payout||0),0);
+  const accepted = jobs.filter(j=>j.status==='accepted'||j.status==='completed').length;
+  document.getElementById('statAvailable').textContent = jobs.filter(j=>['dispatched','pending'].includes(j.status)).length;
+  document.getElementById('statEarnings').textContent = '$'+earnings.toFixed(0);
+  document.getElementById('statAccepted').textContent = accepted;
+  document.getElementById('statRating').textContent = (partner.rating||'--')+' ★';
+
+  // History
+  const history = [...jobs, ...(leadsData.leads||[])].filter(x=>x.status==='completed'||x.status==='accepted'||x.status==='rejected'||x.status==='cancelled').sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at)).slice(0,20);
+  const hel = document.getElementById('historyList');
+  if(!history.length){hel.innerHTML='<div class="history-row"><div class="empty">No history yet</div></div>';return}
+  hel.innerHTML = history.map(h=>{
+    const st = h.status;
+    const stLabel = st==='completed'?'Completed':st==='accepted'?'Accepted':st==='rejected'?'Rejected':st==='cancelled'?'Cancelled':'Pending';
+    const stClass = `status-${st}`;
+    const title = h.customer_name || h.name || 'Job';
+    const amt = h.partner_payout || h.est_price || '--';
+    return `<div class="history-row">
+      <div class="history-info">
+        <div style="font-weight:600">${title}</div>
+        <div class="history-meta">${fmtDate(h.updated_at||h.created_at)} · ${h.service_type||''} · $${amt}</div>
+      </div>
+      <div class="history-status ${stClass}">${stLabel}</div>
+    </div>`;
+  }).join('');
+}
+
+async function acceptJob(jobId){
+  showToast('Accepting...','');
+  const res = await request('/dispatch/respond',{
+    method:'POST',
+    body: JSON.stringify({partner_id:PARTNER_ID, action:'accept'})
+  });
+  if(res.status==='accepted'){
+    showToast('Job accepted! Check your SMS for customer details.');
+    setTimeout(loadData,500);
+  }else{
+    showToast(res.message||'Failed to accept','error');
+  }
+}
+
+async function rejectJob(jobId){
+  showToast('Passing on job...','');
+  const res = await request('/dispatch/respond',{
+    method:'POST',
+    body: JSON.stringify({partner_id:PARTNER_ID, action:'reject'})
+  });
+  if(res.status==='pending'){
+    showToast('Job passed. Another partner may get it.','');
+    setTimeout(loadData,500);
+  }else{
+    showToast(res.message||'Failed','error');
+  }
+}
+
+async function acceptLead(leadId){
+  showToast('Accepting lead...','');
+  const res = await request('/capture',{
+    method:'POST',
+    body: JSON.stringify({lead_id:leadId, partner_api_key:PARTNER_ID, action:'accept'})
+  });
+  if(res.success){showToast('Lead accepted!'); setTimeout(loadData,500);}
+  else{showToast(res.message||'Failed','error');}
+}
+
+async function rejectLead(leadId){
+  showToast('Declining...','');
+  const res = await request('/capture',{
+    method:'POST',
+    body: JSON.stringify({lead_id:leadId, partner_api_key:PARTNER_ID, action:'reject'})
+  });
+  if(res.success){showToast('Lead declined',''); setTimeout(loadData,500);}
+  else{showToast(res.message||'Failed','error');}
+}
+
+function viewJob(jobId){showToast('Details: tap Accept then contact customer directly','')}
+</script>
+</body>
+</html>

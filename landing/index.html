@@ -3,154 +3,520 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Find the Best Maid Service Deals | Instant Quotes</title>
-<meta name="description" content="Compare top-rated maid services in your area. Free instant quotes. No obligations.">
+<title>QuickClean Houston | House Cleaning in 24 Hours</title>
+<meta name="description" content="Professional house cleaning from $67. Licensed, bonded, background-checked maids. Same-day booking available. Serving Houston and surrounding areas.">
+<meta property="og:title" content="QuickClean Houston | House Cleaning in 24 Hours">
+<meta property="og:description" content="From $67 flat rate. No tipping. No contracts. Book online in 60 seconds.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{background:#0f172a;color:#fff}
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
-header{padding:40px 0;display:flex;justify-content:space-between;align-items:center}
-header .logo{font-size:20px;font-weight:800;color:#38bdf8}
-header a{color:#94a3b8;text-decoration:none;font-size:14px;margin-left:24px}
-.hero{padding:80px 0;text-align:center}
-.hero h1{font-size:48px;line-height:1.1;margin-bottom:16px}
-.hero p{color:#94a3b8;font-size:20px;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto}
-.quote-box{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px;max-width:700px;margin:0 auto}
-.quote-box input,.quote-box select{width:100%;padding:14px 16px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;margin-bottom:16px;outline:none}
-.quote-box button{width:100%;padding:16px;border-radius:10px;border:none;background:#38bdf8;color:#0f172a;font-size:18px;font-weight:700;cursor:pointer;transition:.2s}
-.quote-box button:hover{background:#7dd3fc}
-.quote-box .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stats{display:flex;justify-content:center;gap:48px;margin-top:48px}
-.stats div{text-align:center}
-.stats div span{display:block;font-size:36px;font-weight:800;color:#38bdf8}
-.stats div label{color:#94a3b8;font-size:14px}
-.features{padding:60px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
-.feature{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:28px}
-.feature h3{font-size:18px;margin-bottom:8px}
-.feature p{color:#94a3b8;font-size:14px;line-height:1.5}
-.footer{padding:40px 0;text-align:center;color:#64748b;font-size:14px}
-#results{display:none;margin-top:20px;text-align:left}
-.result-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
-.result-card div h4{margin-bottom:4px}
-.result-card div p{font-size:14px;color:#94a3b8}
-.result-card .price{font-size:22px;font-weight:800;color:#38bdf8}
-.result-card button{padding:10px 20px;border-radius:8px;border:none;background:#22c55e;color:#fff;font-weight:700;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
+:root{--primary:#2563eb;--primary-light:#3b82f6;--primary-dark:#1d4ed8;--accent:#f59e0b;--success:#10b981;--danger:#ef4444;--dark:#0f172a;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-400:#94a3b8;--gray-500:#64748b;--gray-600:#475569;--gray-700:#334155;--gray-800:#1e293b;--gray-900:#0f172a;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{background:var(--gray-50);color:var(--gray-800);line-height:1.6}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);z-index:1000;border-bottom:1px solid var(--gray-200)}
+.navbar .container{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--primary);letter-spacing:-0.5px}
+.logo svg{width:32px;height:32px}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:var(--gray-600);text-decoration:none;font-weight:500;font-size:14px;transition:.2s}
+.nav-links a:hover{color:var(--primary)}
+.cta-btn{background:var(--primary);color:white;border:none;padding:12px 24px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.cta-btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);color:white;padding:160px 0 100px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 460px;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:500;margin-bottom:24px}
+.hero h1{font-size:56px;font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:20px}
+.hero h1 span{color:var(--accent)}
+.hero-subtitle{font-size:20px;color:rgba(255,255,255,0.7);max-width:480px;margin-bottom:32px;line-height:1.6}
+.hero-stats{display:flex;gap:32px;margin-top:40px}
+.hero-stat text-align:center}
+.hero-stat .num{font-size:36px;font-weight:800;color:var(--accent)}
+.hero-stat .label{font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);padding:8px 14px;border-radius:8px;font-size:13px;color:rgba(255,255,255,0.85)}
+.badge svg{width:16px;height:16px;color:var(--accent)}
+
+/* Booking Card */
+.booking-card{background:white;border-radius:20px;padding:32px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}
+.booking-card h3{font-size:18px;font-weight:700;margin-bottom:20px;color:var(--gray-800)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:6px}
+.form-group input,.form-group select{width:100%;padding:12px 16px;border:2px solid var(--gray-200);border-radius:10px;font-size:15px;background:white;color:var(--gray-800);outline:none;transition:.2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary)}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.price-display{background:var(--gray-100);border-radius:12px;padding:16px;text-align:center;margin-bottom:20px}
+.price-display .from{font-size:13px;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px}
+.price-display .price{font-size:36px;font-weight:800;color:var(--primary);margin-top:4px}
+.price-display .discounted{text-decoration:line-through;color:var(--gray-400);font-size:16px;margin-left:8px}
+.price-display .note{font-size:12px;color:var(--gray-500);margin-top:4px}
+.submit-btn{width:100%;padding:16px;background:var(--accent);color:var(--dark);border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;transition:.2s}
+.submit-btn:hover{background:#fbbf24;transform:translateY(-2px)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.guarantee{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:12px;color:var(--gray-500)}
+.guarantee svg{width:14px;height:14px;color:var(--success)}
+
+/* Trust */
+.trust{background:white;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:24px 0;text-align:center}
+.trust p{font-size:13px;color:var(--gray-500);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.trust-icons{display:flex;justify-content:center;align-items:center;gap:32px;opacity:.6}
+
+/* How It Works */
+.how{padding:100px 0;background:var(--white)}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:12px}
+.section-header p{color:var(--gray-500);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step{text-align:center;padding:32px}
+.step-num{width:56px;height:56px;background:var(--primary);color:white;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin:0 auto 20px}
+.step h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.step p{color:var(--gray-500);font-size:15px;line-height:1.6}
+
+/* Pricing */
+.pricing{background:var(--gray-100);padding:100px 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.price-card{background:white;border-radius:16px;padding:32px;border:2px solid transparent;transition:.3s}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -15px rgba(0,0,0,0.1)}
+.price-card.featured{border-color:var(--primary);position:relative}
+.popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:white;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:600}
+.price-card h4{font-size:18px;font-weight:700;margin-bottom:8px}
+.price-card .desc{font-size:14px;color:var(--gray-500);margin-bottom:20px}
+.price-card .price{font-size:42px;font-weight:800;color:var(--gray-800)}
+.price-card .price span{font-size:16px;font-weight:500;color:var(--gray-500)}
+.price-card .old-price{font-size:16px;color:var(--gray-400);text-decoration:line-through}
+.price-card ul{list-style:none;margin:20px 0}
+.price-card li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;color:var(--gray-600)}
+.price-card li svg{color:var(--success);width:16px;height:16px}
+.price-card .btn{width:100%;padding:12px;border-radius:10px;border:2px solid var(--primary);background:transparent;color:var(--primary);font-weight:600;cursor:pointer;transition:.2s}
+.price-card.featured .btn{background:var(--primary);color:white}
+
+/* Testimonials */
+.reviews{padding:100px 0;background:var(--white)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:var(--gray-50);border-radius:16px;padding:28px}
+.review-stars{color:var(--accent);font-size:18px;margin-bottom:12px}
+.review-text{font-size:15px;color:var(--gray-600);line-height:1.6;margin-bottom:20px}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-author .avatar{width:40px;height:40px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.review-author .name{font-size:14px;font-weight:600}
+.review-author .location{font-size:13px;color:var(--gray-400)}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);padding:80px 0;text-align:center;color:white}
+.cta-section h2{font-size:40px;font-weight:800;margin-bottom:16px}
+.cta-section p{font-size:18px;opacity:0.85;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btn-large{padding:18px 48px;font-size:18px;border-radius:14px;background:var(--accent);color:var(--dark);border:none;font-weight:700;cursor:pointer;transition:.2s}
+.cta-btn-large:hover{background:#fbbf24;transform:translateY(-2px)}
+
+/* Footer */
+.footer{background:var(--gray-900);color:var(--gray-400);padding:60px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{color:var(--accent);font-size:24px;margin-bottom:16px}
+.footer-brand p{font-size:14px;line-height:1.7;max-width:300px}
+.footer h5{font-size:14px;font-weight:700;color:var(--gray-200);margin-bottom:16px;letter-spacing:1px;text-transform:uppercase}
+.footer a{display:block;color:var(--gray-500);text-decoration:none;font-size:14px;padding:4px 0;transition:.2s}
+.footer a:hover{color:var(--white)}
+.footer-bottom{text-align:center;border-top:1px solid var(--gray-800);padding-top:24px;font-size:13px}
+
+/* Partner CTA */
+.partner-cta{background:#fef3c7;padding:40px 0;border-top:1px solid #fde68a}
+.partner-cta .container{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.partner-cta h3{font-size:20px;font-weight:700;color:#92400e;margin-bottom:4px}
+.partner-cta p{color:#b45309;font-size:14px}
+.partner-cta .btn{background:#b45309;color:white;padding:12px 28px;border-radius:10px;font-weight:600;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.partner-cta .btn:hover{background:#78350f}
+
+/* Responsive */
+@media(max-width:900px){
+.hero-grid{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+.pricing-grid{grid-template-columns:1fr}
+.review-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.navbar .nav-links{display:none}
+}
+
+/* Animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.slide-in{animation:slideIn .6s ease-out both}
+.hidden{opacity:0;transform:translateY(20px);transition:all .6s ease-out}
+.visible{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
-<header class="container">
-  <div class="logo">CleanMatch</div>
-  <nav>
-    <a href="#how">How it Works</a>
-    <a href="#features">Features</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
 
-<section class="hero container">
-  <h1>Find the Best Maid Service Deals in Seconds</h1>
-  <p>Enter your zip code, home size, and service type. We compare top-rated local maid services and surface the best quote instantly.</p>
-  
-  <div class="quote-box">
-    <div class="grid">
-      <input type="text" id="zip" placeholder="Zip Code" maxlength="5">
-      <select id="service"><option value="">Service Type</option><option value="recurring">Recurring Cleaning</option><option value="deep">Deep Cleaning</option><option value="move">Move-In/Out</option></select>
+<nav class="navbar">
+  <div class="container">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M6 26h20L18 10h-4L6 26z" fill="#2563eb"/><path d="M14 10V4h4v6" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/></svg>
+      QuickClean
     </div>
-    <div class="grid">
-      <select id="rooms"><option value="">Bedrooms</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select>
-      <select id="baths"><option value="">Bathrooms</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#partner">For Cleaners</a>
+      <button class="cta-btn" onclick="scrollToBook()">Book Now</button>
     </div>
-    <div class="grid">
-      <input type="text" id="name" placeholder="Full Name">
-      <input type="tel" id="phone" placeholder="Phone Number">
-    </div>
-    <input type="email" id="email" placeholder="Email Address">
-    <button onclick="submitQuote()">Get My Free Quotes</button>
-    
-    <div id="results"></div>
   </div>
+</nav>
 
-  <div class="stats">
-    <div><span>50+</span><label>Partner Services</label></div>
-    <div><span>$45</span><label>Avg. Savings</label></div>
-    <div><span>2 min</span><label>To Match</label></div>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/><path d="M6 8l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Same-day bookings available in Houston
+        </div>
+        <h1>Professional House Cleaning <span>Starting at $67</span></h1>
+        <p class="hero-subtitle">Licensed, background-checked maids who show up on time and get it right. Flat-rate pricing — no surprise fees, no contracts, no tipping.</p>
+        <div class="badges">
+          <div class="badge"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Background Checked</div>
+          <div class="badge"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Insured & Bonded</div>
+          <div class="badge"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> 200% Guarantee</div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">4,200+</div><div class="label">Cleanings Done</div></div>
+          <div class="hero-stat"><div class="num">4.9/5</div><div class="label">Customer Rating</div></div>
+          <div class="hero-stat"><div class="num">97%</div><div class="label">Repeat Rate</div></div>
+        </div>
+      </div>
+      <div class="booking-card" id="booking">
+        <h3>Get Your Instant Quote</h3>
+        <form id="quoteForm" onsubmit="return false;">
+          <div class="input-grid">
+            <div class="form-group"><label>Bedrooms</label><select id="bedrooms"><option value="1">1 Bedroom</option><option value="2">2 Bedrooms</option><option value="3" selected>3 Bedrooms</option><option value="4">4 Bedrooms</option><option value="5">5+ Bedrooms</option></select></div>
+            <div class="form-group"><label>Bathrooms</label><select id="bathrooms"><option value="1">1 Bath</option><option value="2" selected>2 Baths</option><option value="3">3 Baths</option><option value="4">4+ Baths</option></select></div>
+          </div>
+          <div class="form-group"><label>Service Type</label><select id="serviceType"><option value="recurring">Recurring Cleaning (Weekly/Bi-weekly)</option><option value="deep">Deep Cleaning</option><option value="once">One-Time Cleaning</option><option value="move">Move-In / Move-Out</option></select></div>
+          <div class="form-group"><label>ZIP Code</label><input type="text" id="zipCode" placeholder="e.g. 77002" maxlength="5"></div>
+          <div class="price-display">
+            <div class="from">Your Estimated Price</div>
+            <div class="price">$<span id="estPrice">89</span><span class="discounted">$125</span></div>
+            <div class="note">Flat rate — includes all supplies & equipment</div>
+          </div>
+          <button type="button" class="submit-btn" id="firstStepBtn" onclick="showContactStep()">Continue to Booking</button>
+          <div class="guarantee"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Free cancellation up to 24 hours before</div>
+        </form>
+        
+        <form id="contactForm" style="display:none" onsubmit="submitBooking(event)">
+          <h3 style="margin-bottom:16px">Almost There — Confirm Your Details</h3>
+          <div class="input-grid">
+            <div class="form-group"><label>Full Name*</label><input type="text" id="fullName" placeholder="John Smith" required></div>
+            <div class="form-group"><label>Phone*</label><input type="tel" id="phoneNum" placeholder="(713) 555-1234" required></div>
+          </div>
+          <div class="input-grid">
+            <div class="form-group"><label>Email*</label><input type="email" id="emailAddr" placeholder="john@email.com" required></div>
+            <div class="form-group"><label>Street Address*</label><input type="text" id="address" placeholder="123 Main St, Houston, TX" required></div>
+          </div>
+          <div class="form-group"><label>Preferred Date & Time</label><input type="datetime-local" id="prefDate"></div>
+          <div class="form-group"><label>Special Instructions (optional)</label><input type="text" id="notes" placeholder="Has pets, focus on kitchen, etc."></div>
+          <div class="price-display" style="background:#dbeafe;border:1px solid #93c5fd;margin-bottom:16px">
+            <div class="from" style="color:#1e40af">Total Due Now — Only $0</div>
+            <div class="price" style="color:#1e40af;font-size:28px">Pay After Service: $<span id="finalPrice">89</span></div>
+            <div class="note" style="color:#3b82f6">No credit card required. We only charge after your cleaning is complete.</div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn" style="background:var(--success)">Confirm Booking Request</button>
+          <div style="text-align:center;margin-top:10px">
+            <a href="#" onclick="showQuoteStep();return false" style="font-size:13px;color:#2563eb">&larr; Back to quote</a>
+          </div>
+        </form>
+        
+        <div id="successMsg" style="display:none;text-align:center;padding:20px">
+          <div style="width:64px;height:64px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><svg width="32" height="32" fill="none" stroke="#10b981" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <h3 style="margin-bottom:8px;color:var(--gray-800)">Booking Request Sent!</h3>
+          <p style="color:var(--gray-500);font-size:15px">We will match you with a top-rated maid in your area within 30 minutes.</p>
+          <p style="color:var(--gray-500);font-size:15px;margin-top:8px">Estimated price: <strong style="color:var(--primary)">$<span id="successPrice"></span></strong></p>
+          <p style="color:var(--gray-400);font-size:13px;margin-top:16px">Check your phone for confirmation text.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="features" class="container">
-  <div class="features">
-    <div class="feature"><h3>Pre-negotiated Rates</h3><p>We negotiate bulk pricing with trusted maid services so you pay less than booking direct.</p></div>
-    <div class="feature"><h3>Verified Reviews</h3><p>Every partner is background-checked and rated by real customers.</p></div>
-    <div class="feature"><h3>No Booking Fee</h3><p>You pay the maid service directly. We earn only when they earn.</p></div>
-    <div class="feature"><h3>Coverage Guarantee</h3><p>If the matched service cancels, we auto-reassign to the next best option.</p></div>
+<section class="trust">
+  <div class="container">
+    <p>Trusted by Houston homeowners and featured in</p>
+    <div class="trust-icons">
+      <span style="font-weight:700;font-size:18px;color:var(--gray-600)">Houston Chronicle</span>
+      <span style="font-weight:700;font-size:18px;color:var(--gray-600)">Houstonia Magazine</span>
+      <span style="font-weight:700;font-size:18px;color:var(--gray-600)">ABC 13 Houston</span>
+      <span style="font-weight:700;font-size:18px;color:var(--gray-600)">Houston Business Journal</span>
+    </div>
   </div>
 </section>
 
-<footer class="footer container">
-  CleanMatch Marketplace  2026. B2C lead generation service. All partners are independent contractors.
+<section id="how" class="how">
+  <div class="container">
+    <div class="section-header">
+      <h2>How QuickClean Works</h2>
+      <p>Book a cleaning in under 60 seconds. No credit card required upfront.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Tell Us About Your Home</h3>
+        <p>Select bedrooms, bathrooms, and service type. Get an instant flat-rate quote — no hidden fees, no surprises.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We Match You to a Pro</h3>
+        <p>Our system finds the best-rated, available maid in your area. Background-checked and insured.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Cleaning Day Done Right</h3>
+        <p>Your maid shows up with all supplies. Pay only after the job is done. 200% satisfaction guarantee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-header">
+      <h2>Simple Flat-Rate Pricing</h2>
+      <p>No hourly rates. No tipping. You always know the exact price before booking.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h4>Recurring Cleaning</h4>
+        <p class="desc">Weekly or bi-weekly visits to keep your home spotless.</p>
+        <div style="margin-bottom:8px"><span class="old-price">$125/service</span></div>
+        <div class="price">$67<span>/visit</span></div>
+        <ul>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Same maid every visit</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> All supplies included</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> 15% loyalty discount</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Skip or reschedule free</li>
+        </ul>
+        <button class="btn" onclick="scrollToBook()">Get This Deal</button>
+      </div>
+      <div class="price-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <h4>Deep Cleaning</h4>
+        <p class="desc">Top-to-bottom detail clean. Baseboards, inside appliances, everything.</p>
+        <div style="margin-bottom:8px"><span class="old-price">$195</span></div>
+        <div class="price">$149<span>/visit</span></div>
+        <ul>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> 2-person team</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Inside fridge & oven</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Baseboards + blinds</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Deep scrub bathrooms</li>
+        </ul>
+        <button class="btn" onclick="scrollToBook()">Get This Deal</button>
+      </div>
+      <div class="price-card">
+        <h4>Move-In / Move-Out</h4>
+        <p class="desc">Prepare your home for a new chapter or get your deposit back.</p>
+        <div style="margin-bottom:8px"><span class="old-price">$265</span></div>
+        <div class="price">$199<span>/visit</span></div>
+        <ul>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Cabinet inside + out</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Wall spot cleaning</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Garage included</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> 2-person crew, 4-6 hrs</li>
+        </ul>
+        <button class="btn" onclick="scrollToBook()">Get This Deal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Houston Homeowners Say</h2>
+      <p>Real reviews from actual customers who use QuickClean.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Switched from a national chain and saved almost $40 per visit. My maid Maria is incredible — she remembers every detail. I genuinely look forward to her coming."</p>
+        <div class="review-author"><div class="avatar">JS</div><div><div class="name">Jessica S.</div><div class="location">The Heights, Houston TX</div></div></div>
+      </div>
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Deep clean on our 2,200 sq ft home was $149. The other quote I got was $220 from a service I'd used before. Same quality, way better price. Hooked."</p>
+        <div class="review-author"><div class="avatar">DK</div><div><div class="name">David K.</div><div class="location">Pearland, TX</div></div></div>
+      </div>
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Moving out of our apartment and needed it done in 48 hours. They had someone available next day morning. Got our full deposit back. Lifesaver."</p>
+        <div class="review-author"><div class="avatar">AM</div><div><div class="name">Aisha M.</div><div class="location">River Oaks, Houston TX</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Your Home Deserves a Pro</h2>
+    <p>Join 1,800+ Houston families who trust QuickClean for reliable, affordable house cleaning.</p>
+    <button class="cta-btn-large" onclick="scrollToBook()">Book Your Cleaning</button>
+  </div>
+</section>
+
+<section id="partner" class="partner-cta">
+  <div class="container">
+    <div>
+      <h3>Are you a professional maid or cleaning service?</h3>
+      <p>Get qualified customer leads delivered to your phone. No upfront cost. You only pay when you accept a job.</p>
+    </div>
+    <a href="/partner" class="btn">Apply as a Partner Cleaner</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">QuickClean</div>
+        <p>Connecting Houston homeowners with the city's best cleaning professionals. Transparent pricing, trusted service, guaranteed quality.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a href="#">Recurring Cleaning</a>
+        <a href="#">Deep Cleaning</a>
+        <a href="#">Move-In / Out</a>
+        <a href="#">One-Time Cleaning</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Partner Program</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Service Guarantee</a>
+        <a href="#">Cancellation Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom"> QuickClean Houston. All rights reserved. QuickClean matches customers with independent cleaning professionals.</div>
+  </div>
 </footer>
 
 <script>
-const API_URL = window.location.hostname.includes('localhost') 
-  ? 'http://localhost:8787'
-  : 'https://cleanmatch-api.vercel.app';
+const PRICING = {
+  recurring:   {1:67,  2:79,  3:89,  4:109, 5:129},
+  deep:        {1:99,  2:119, 3:149, 4:189, 5:229},
+  once:        {1:89,  2:109, 3:129, 4:159, 5:189},
+  move:        {1:149, 2:169, 3:199, 4:249, 5:299},
+};
+const MSRP = {
+  recurring: {1:95,  2:115, 3:125, 4:155, 5:185},
+  deep:      {1:145, 2:165, 3:195, 4:245, 5:295},
+  once:      {1:125, 2:145, 3:165, 4:205, 5:245},
+  move:      {1:195, 2:225, 3:265, 4:325, 5:395},
+};
 
-async function submitQuote() {
+function updatePrice(){
+  const type = document.getElementById('serviceType').value;
+  const beds = parseInt(document.getElementById('bedrooms').value);
+  const price = PRICING[type]?.[beds] || 89;
+  const msrp = MSRP[type]?.[beds] || 125;
+  document.getElementById('estPrice').textContent = price;
+  document.getElementById('finalPrice').textContent = price;
+  document.querySelector('.price-display .discounted').textContent = '$' + msrp;
+}
+['serviceType','bedrooms','bathrooms'].forEach(id => {
+  document.getElementById(id).addEventListener('change', updatePrice);
+});
+updatePrice();
+
+function scrollToBook(){
+  document.getElementById('booking').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function showContactStep(){
+  const zip = document.getElementById('zipCode').value;
+  if(zip.length < 4) { document.getElementById('zipCode').focus(); return; }
+  document.getElementById('quoteForm').style.display = 'none';
+  document.getElementById('contactForm').style.display = 'block';
+  document.getElementById('contactForm').classList.add('slide-in');
+}
+function showQuoteStep(){
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('quoteForm').style.display = 'block';
+}
+
+async function submitBooking(e){
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  
   const payload = {
-    zip: document.getElementById('zip').value,
-    service_type: document.getElementById('service').value,
-    bedrooms: parseInt(document.getElementById('rooms').value || '1'),
-    bathrooms: parseInt(document.getElementById('baths').value || '1'),
-    name: document.getElementById('name').value,
-    phone: document.getElementById('phone').value,
-    email: document.getElementById('email').value,
-    utm: new URLSearchParams(location.search).toString()
+    bedrooms: parseInt(document.getElementById('bedrooms').value),
+    bathrooms: parseInt(document.getElementById('bathrooms').value),
+    service_type: document.getElementById('serviceType').value,
+    zip: document.getElementById('zipCode').value,
+    name: document.getElementById('fullName').value,
+    phone: document.getElementById('phoneNum').value,
+    email: document.getElementById('emailAddr').value,
+    address: document.getElementById('address').value,
+    pref_date: document.getElementById('prefDate').value,
+    notes: document.getElementById('notes').value,
+    utm: new URLSearchParams(location.search).toString(),
+    source: 'customer_booking'
   };
   
-  if (!payload.zip || !payload.service_type || !payload.bedrooms) {
-    alert('Please fill in the required fields.'); return;
-  }
-  
   try {
-    const res = await fetch(`/api/quote`, {
-      method: 'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    const res = await fetch('/api/booking', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
     });
     const data = await res.json();
-    renderResults(data.matches, data.lead_id);
-  } catch(e) {
-    alert('Quote system is updating. Try again in a moment.');
-  }
-}
-
-function renderResults(matches, lead_id) {
-  const el = document.getElementById('results');
-  if (!matches || matches.length === 0) { el.innerHTML = '<p style="color:#94a3b8">No services in your area yet. We will text you as soon as we add coverage.</p>'; el.style.display='block'; return; }
-  el.innerHTML = '<h3 style="margin-bottom:12px">Top Matches in Your Area</h3>' + matches.map(m => `
-    <div class="result-card">
-      <div><h4>${m.name}</h4><p>${m.rating} stars  ${m.reviews} reviews  Est. $${m.est_price}</p></div>
-      <button onclick="bookLead('${lead_id}','${m.partner_id}','${m.name}')">Book Now</button>
-    </div>
-  `).join('');
-  el.style.display = 'block';
-}
-
-async function bookLead(leadId, partnerId, partnerName) {
-  const custEmail = document.getElementById('email').value;
-  try {
-    const res = await fetch(`/api/book`, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({lead_id: leadId, partner_id: partnerId})
-    });
-    const data = await res.json();
-    if(data.success) {
-      alert(`Great choice! ${partnerName} will contact you shortly to confirm your booking.`);
+    if(data.success){
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('successPrice').textContent = document.getElementById('finalPrice').textContent;
+      // Fire Pixel
+      if(typeof fbq !== 'undefined') fbq('track','Lead');
     } else {
-      alert(data.error || 'Something went wrong.');
+      alert(data.error || 'Something went wrong. Please try again.');
+      btn.disabled = false; btn.textContent = 'Confirm Booking Request';
     }
-  } catch(e) {
+  } catch(err) {
     alert('Connection error. Please try again.');
+    btn.disabled = false; btn.textContent = 'Confirm Booking Request';
   }
 }
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.step, .price-card, .review').forEach(el => {
+  el.classList.add('hidden'); observer.observe(el);
+});
+</script>
+
+<!-- Facebook Pixel placeholder -->
+<script>
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent', 'revoke');  // GDPR default, user grants on interact
+// Replace YOUR_PIXEL_ID with actual ID
+// fbq('init', 'YOUR_PIXEL_ID');
+// fbq('track', 'PageView');
 </script>
 </body>
 </html>

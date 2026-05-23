@@ -88,3 +88,88 @@ CREATE TABLE IF NOT EXISTS touchpoints (
     sent_at TIMESTAMP,
     status TEXT DEFAULT 'scheduled'
 );
+
+-- ===========================================
+-- CUSTOMER DIRECT BOOKING SCHEMA v2
+-- ===========================================
+
+CREATE TABLE IF NOT EXISTS jobs (
+    id TEXT PRIMARY KEY,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    customer_name TEXT NOT NULL,
+    customer_phone TEXT NOT NULL,
+    customer_email TEXT NOT NULL,
+    address TEXT,
+    zip TEXT NOT NULL,
+    city TEXT,
+    service_type TEXT NOT NULL,       -- recurring, deep, once, move
+    bedrooms INTEGER,
+    bathrooms INTEGER,
+    notes TEXT,
+    pref_date TIMESTAMP,
+    status TEXT DEFAULT 'pending',    -- pending, matched, dispatched, accepted, completed, cancelled, no-show
+    customer_price REAL NOT NULL,     -- what customer pays us
+    partner_cost REAL,                -- what we pay partner (margin = price - cost)
+    assigned_partner_id TEXT REFERENCES partners(id),
+    dispatched_at TIMESTAMP,
+    accepted_at TIMESTAMP,
+    completed_at TIMESTAMP,
+    cancelled_at TIMESTAMP,
+    cancel_reason TEXT,
+    assigned_to_name TEXT,            -- partner name at dispatch
+    assigned_to_phone TEXT,           -- partner phone at dispatch
+    utm_source TEXT,
+    utm_medium TEXT,
+    utm_campaign TEXT,
+    fb_click_id TEXT,
+    fb_pixel_id TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status);
+CREATE INDEX IF NOT EXISTS idx_jobs_zip ON jobs(zip);
+CREATE INDEX IF NOT EXISTS idx_jobs_created ON jobs(created_at);
+CREATE INDEX IF NOT EXISTS idx_jobs_partner ON jobs(assigned_partner_id);
+
+CREATE TABLE IF NOT EXISTS partner_applications (
+    id TEXT PRIMARY KEY,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    email TEXT NOT NULL,
+    city TEXT,
+    zip TEXT,
+    experience_years TEXT,
+    team_size TEXT,
+    availability TEXT,
+    note TEXT,
+    status TEXT DEFAULT 'new',        -- new, approved, rejected, onboarding, active
+    source TEXT DEFAULT 'website'
+);
+
+CREATE INDEX IF NOT EXISTS idx_pa_status ON partner_applications(status);
+
+CREATE TABLE IF NOT EXISTS dispatch_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    job_id TEXT REFERENCES jobs(id) ON DELETE CASCADE,
+    partner_id TEXT REFERENCES partners(id),
+    channel TEXT DEFAULT 'sms',       -- sms, email, app_push
+    status TEXT,                      -- sent, delivered, read, accepted, rejected, timeout
+    response TEXT,
+    response_at TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_dispatch_job ON dispatch_log(job_id);
+
+CREATE TABLE IF NOT EXISTS margin_summary (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT UNIQUE,
+    total_jobs INTEGER DEFAULT 0,
+    total_revenue REAL DEFAULT 0,
+    total_partner_cost REAL DEFAULT 0,
+    total_margin REAL DEFAULT 0,
+    avg_margin_percent REAL DEFAULT 0,
+    cancelled_jobs INTEGER DEFAULT 0,
+    cancelled_loss REAL DEFAULT 0
+);

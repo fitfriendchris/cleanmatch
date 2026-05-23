@@ -6,22 +6,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partner Dashboard | CleanMatch</title>
 <style>
-body{margin:0;padding:0;background:#0f172a;color:#fff;font-family:system-ui,sans-serif}
-.container{max-width:1000px;margin:0 auto;padding:40px 24px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:40px 24px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .logo{font-size:22px;font-weight:800;color:#38bdf8}
 .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:24px;margin-bottom:24px}
-.card h3{margin:0 0 12px 0;font-size:18px}
+.card h3{margin:0 0 16px 0;font-size:18px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat-label{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+.stat-value{font-size:28px;font-weight:800;margin-top:4px;color:#f8fafc}
+.stat-value.green{color:#22c55e}
+.stat-value.blue{color:#38bdf8}
 .table{width:100%;border-collapse:collapse;font-size:14px}
-.table th{text-align:left;padding:10px;color:#94a3b8;border-bottom:1px solid #334155;font-weight:600}
-.table td{padding:10px;border-bottom:1px solid #334155}
+.table th{text-align:left;padding:10px 12px;color:#94a3b8;border-bottom:1px solid #334155;font-weight:600}
+.table td{padding:12px;border-bottom:1px solid #334155;vertical-align:middle}
+.table tr:hover td{background:rgba(255,255,255,.03)}
 .badge{padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block}
-.bg-green{background:#22c55e;color:#fff}
-.bg-yellow{background:#f59e0b;color:#000}
-.bg-red{background:#ef4444;color:#fff}
-button{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-weight:700;font-size:13px}
-.accept{background:#22c55e;color:#fff}
-.reject{background:#ef4444;color:#fff}
+.bg-green{background:#14532d;color:#4ade80}
+.bg-yellow{background:#451a03;color:#f59e0b}
+.bg-red{background:#450a0a;color:#ef4444}
+.btn{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-weight:700;font-size:13px;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn-accept{background:#22c55e;color:#fff}
+.btn-reject{background:#ef4444;color:#fff;margin-left:8px}
+.empty-row{color:#94a3b8;text-align:center;padding:28px}
+.login-box{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:40px;max-width:420px;margin:80px auto;text-align:center}
+.login-box h2{margin:0 0 8px 0;font-size:24px}
+.login-box p{color:#94a3b8;font-size:14px;margin:0 0 24px 0}
+.login-box input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:15px;outline:none;margin-bottom:12px}
+.login-box input:focus{border-color:#38bdf8}
+.login-box button{padding:12px 28px;border-radius:8px;border:none;background:#38bdf8;color:#0f172a;font-weight:700;font-size:15px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -32,11 +47,11 @@ button{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-weight
   </header>
 
   <div class="card">
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px">
-      <div><label style="color:#94a3b8;font-size:12px">Today's Leads</label><div style="font-size:28px;font-weight:800">4</div></div>
-      <div><label style="color:#94a3b8;font-size:12px">Converted</label><div style="font-size:28px;font-weight:800;color:#22c55e">3</div></div>
-      <div><label style="color:#94a3b8;font-size:12px">Revenue Est.</label><div style="font-size:28px;font-weight:800;color:#38bdf8">$450</div></div>
-      <div><label style="color:#94a3b8;font-size:12px">Avg Commission</label><div style="font-size:28px;font-weight:800">$25</div></div>
+    <div class="stat-grid">
+      <div><div class="stat-label">Today's Leads</div><div class="stat-value" id="todayLeads">--</div></div>
+      <div><div class="stat-label">Converted</div><div class="stat-value green" id="totalAccepted">--</div></div>
+      <div><div class="stat-label">Revenue Est.</div><div class="stat-value blue" id="totalRevenue">--</div></div>
+      <div><div class="stat-label">Avg Commission</div><div class="stat-value" id="avgCommission">$25</div></div>
     </div>
   </div>
 
@@ -44,7 +59,7 @@ button{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-weight
     <h3>Live Leads</h3>
     <table class="table"><thead>
       <tr><th>Name</th><th>Zip</th><th>Service</th><th>Rooms</th><th>Est.Price</th><th>Status</th><th>Action</th></tr>
-    </thead><tbody id="leadsTable"></tr><td colspan="7" style="color:#94a3b8;text-align:center;padding:20px">Loading...</td></tr></tbody></table>
+    </thead><tbody id="leadsTable"><tr><td colspan="7" class="empty-row">Loading leads...</td></tr></tbody></table>
   </div>
 </div>
 
@@ -52,47 +67,78 @@ button{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-weight
 const API = '/api';
 const API_KEY = localStorage.getItem('partner_api_key') || '';
 
-if (!API_KEY) {
-  document.body.innerHTML = '<div style="padding:40px;text-align:center"><h2>Partner Login Required</h2><p>Enter your API key to view your dashboard.</p><br><input id="pkInput" style="padding:12px;width:360px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff" placeholder="pk_test_..." /><br><br><button onclick="localStorage.setItem(\'partner_api_key\', document.getElementById(\'pkInput\').value); location.reload()" style="padding:10px 20px;border-radius:8px;border:none;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer">Log In</button></div>';
-} else {
-  loadStats();
-  loadLeads();
+document.addEventListener('DOMContentLoaded', () => {
+  if (!API_KEY) {
+    document.body.innerHTML = `
+      <div class="login-box">
+        <h2>Partner Login Required</h2>
+        <p>Enter your API key to access your dashboard and manage leads.</p>
+        <input id="pkInput" placeholder="pk_test_..." autocomplete="off" />
+        <br>
+        <button onclick="doLogin()">Log In</button>
+      </div>`;
+  } else {
+    document.getElementById('apiKey').textContent = API_KEY.substring(0, 16) + '***';
+    loadStats();
+    loadLeads();
+    // Refresh every 30s
+    setInterval(() => { loadStats(); loadLeads(); }, 30000);
+  }
+});
+
+function doLogin() {
+  const val = document.getElementById('pkInput').value.trim();
+  if (!val) return;
+  localStorage.setItem('partner_api_key', val);
+  location.reload();
 }
 
 function loadStats() {
   fetch(`${API}/partner/stats`, { headers: { 'X-API-Key': API_KEY } })
-    .then(r => r.json()).then(data => {
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(data => {
       document.getElementById('todayLeads').textContent = data.today_leads || 0;
       document.getElementById('totalAccepted').textContent = data.accepted || 0;
       document.getElementById('totalRevenue').textContent = '$' + (data.revenue || 0);
-      document.getElementById('apiKey').textContent = API_KEY.substring(0, 16) + '***';
+    })
+    .catch(() => {
+      document.getElementById('todayLeads').textContent = 'Err';
     });
 }
 
 function loadLeads() {
   fetch(`${API}/partner/leads`, { headers: { 'X-API-Key': API_KEY } })
-    .then(r => r.json()).then(data => {
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(data => {
       const rows = (data.leads || []).map(l => {
         const status = l.match_status === 1 ? '<span class="badge bg-green">ACCEPTED</span>' :
                        l.match_status === 0 ? '<span class="badge bg-red">REJECTED</span>' :
                        '<span class="badge bg-yellow">PENDING</span>';
         const btns = l.match_status == null ? `
-          <button class="accept" onclick="action('${l.lead_id}','accept')">Accept</button>
-          <button class="reject" onclick="action('${l.lead_id}','reject')">Reject</button>` : '';
+          <button class="btn btn-accept" onclick="leadAction('${l.lead_id}','accept')">Accept</button>
+          <button class="btn btn-reject" onclick="leadAction('${l.lead_id}','reject')">Reject</button>` : '<span style="color:#475569;font-size:12px">--</span>';
         return `<tr>
-          <td>${l.name}</td><td>${l.zip}</td><td>${l.service_type}</td><td>${l.bedrooms}bd / ${l.bathrooms || 1}ba</td>
+          <td>${l.name || '--'}</td><td>${l.zip || '--'}</td><td>${l.service_type || '--'}</td>
+          <td>${l.bedrooms || '?'}bd / ${l.bathrooms || '?'}ba</td>
           <td>$${l.est_price || '--'}</td><td>${status}</td><td>${btns}</td>
         </tr>`;
       }).join('');
-      document.getElementById('leadsTable').innerHTML = rows || '<tr><td colspan="7" style="color:#94a3b8;text-align:center;padding:20px">No leads assigned yet. Quotes will appear here live.</td></tr>';
+      document.getElementById('leadsTable').innerHTML = rows || '<tr><td colspan="7" class="empty-row">No leads assigned yet. Quotes will appear here live.</td></tr>';
+    })
+    .catch(() => {
+      document.getElementById('leadsTable').innerHTML = '<tr><td colspan="7" class="empty-row">Error loading leads. Try refreshing.</td></tr>';
     });
 }
 
-function action(leadId, actionVal) {
+function leadAction(leadId, actionVal) {
+  if (!confirm(`${actionVal === 'accept' ? 'Accept' : 'Reject'} this lead?`)) return;
   fetch(`${API}/capture`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ lead_id: leadId, partner_api_key: API_KEY, action: actionVal })
-  }).then(r => r.json()).then(d => { alert(d.message || 'Done: ' + d.status); loadLeads(); loadStats(); });
+  })
+    .then(r => r.json())
+    .then(d => { alert(d.message || d.status || 'Done'); loadLeads(); loadStats(); })
+    .catch(() => alert('Request failed. Please try again.'));
 }
 </script>
 </body>
