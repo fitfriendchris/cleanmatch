@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the Best Maid Service Deals | Instant Quotes</title>
+<meta name="description" content="Compare top-rated maid services in your area. Free instant quotes. No obligations.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#0f172a;color:#fff}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+header{padding:40px 0;display:flex;justify-content:space-between;align-items:center}
+header .logo{font-size:20px;font-weight:800;color:#38bdf8}
+header a{color:#94a3b8;text-decoration:none;font-size:14px;margin-left:24px}
+.hero{padding:80px 0;text-align:center}
+.hero h1{font-size:48px;line-height:1.1;margin-bottom:16px}
+.hero p{color:#94a3b8;font-size:20px;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto}
+.quote-box{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px;max-width:700px;margin:0 auto}
+.quote-box input,.quote-box select{width:100%;padding:14px 16px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;margin-bottom:16px;outline:none}
+.quote-box button{width:100%;padding:16px;border-radius:10px;border:none;background:#38bdf8;color:#0f172a;font-size:18px;font-weight:700;cursor:pointer;transition:.2s}
+.quote-box button:hover{background:#7dd3fc}
+.quote-box .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:flex;justify-content:center;gap:48px;margin-top:48px}
+.stats div{text-align:center}
+.stats div span{display:block;font-size:36px;font-weight:800;color:#38bdf8}
+.stats div label{color:#94a3b8;font-size:14px}
+.features{padding:60px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.feature{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:28px}
+.feature h3{font-size:18px;margin-bottom:8px}
+.feature p{color:#94a3b8;font-size:14px;line-height:1.5}
+.footer{padding:40px 0;text-align:center;color:#64748b;font-size:14px}
+#results{display:none;margin-top:20px;text-align:left}
+.result-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.result-card div h4{margin-bottom:4px}
+.result-card div p{font-size:14px;color:#94a3b8}
+.result-card .price{font-size:22px;font-weight:800;color:#38bdf8}
+.result-card button{padding:10px 20px;border-radius:8px;border:none;background:#22c55e;color:#fff;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="container">
+  <div class="logo">CleanMatch</div>
+  <nav>
+    <a href="#how">How it Works</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero container">
+  <h1>Find the Best Maid Service Deals in Seconds</h1>
+  <p>Enter your zip code, home size, and service type. We compare top-rated local maid services and surface the best quote instantly.</p>
+  
+  <div class="quote-box">
+    <div class="grid">
+      <input type="text" id="zip" placeholder="Zip Code" maxlength="5">
+      <select id="service"><option value="">Service Type</option><option value="recurring">Recurring Cleaning</option><option value="deep">Deep Cleaning</option><option value="move">Move-In/Out</option></select>
+    </div>
+    <div class="grid">
+      <select id="rooms"><option value="">Bedrooms</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select>
+      <select id="baths"><option value="">Bathrooms</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select>
+    </div>
+    <div class="grid">
+      <input type="text" id="name" placeholder="Full Name">
+      <input type="tel" id="phone" placeholder="Phone Number">
+    </div>
+    <input type="email" id="email" placeholder="Email Address">
+    <button onclick="submitQuote()">Get My Free Quotes</button>
+    
+    <div id="results"></div>
+  </div>
+
+  <div class="stats">
+    <div><span>50+</span><label>Partner Services</label></div>
+    <div><span>$45</span><label>Avg. Savings</label></div>
+    <div><span>2 min</span><label>To Match</label></div>
+  </div>
+</section>
+
+<section id="features" class="container">
+  <div class="features">
+    <div class="feature"><h3>Pre-negotiated Rates</h3><p>We negotiate bulk pricing with trusted maid services so you pay less than booking direct.</p></div>
+    <div class="feature"><h3>Verified Reviews</h3><p>Every partner is background-checked and rated by real customers.</p></div>
+    <div class="feature"><h3>No Booking Fee</h3><p>You pay the maid service directly. We earn only when they earn.</p></div>
+    <div class="feature"><h3>Coverage Guarantee</h3><p>If the matched service cancels, we auto-reassign to the next best option.</p></div>
+  </div>
+</section>
+
+<footer class="footer container">
+  CleanMatch Marketplace  2026. B2C lead generation service. All partners are independent contractors.
+</footer>
+
+<script>
+const API_URL = window.location.hostname.includes('localhost') 
+  ? 'http://localhost:8787'
+  : 'https://cleanmatch-api.vercel.app';
+
+async function submitQuote() {
+  const payload = {
+    zip: document.getElementById('zip').value,
+    service_type: document.getElementById('service').value,
+    bedrooms: parseInt(document.getElementById('rooms').value || '1'),
+    bathrooms: parseInt(document.getElementById('baths').value || '1'),
+    name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    email: document.getElementById('email').value,
+    utm: new URLSearchParams(location.search).toString()
+  };
+  
+  if (!payload.zip || !payload.service_type || !payload.bedrooms) {
+    alert('Please fill in the required fields.'); return;
+  }
+  
+  try {
+    const res = await fetch(`/api/quote`, {
+      method: 'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    renderResults(data.matches, data.lead_id);
+  } catch(e) {
+    alert('Quote system is updating. Try again in a moment.');
+  }
+}
+
+function renderResults(matches, lead_id) {
+  const el = document.getElementById('results');
+  if (!matches || matches.length === 0) { el.innerHTML = '<p style="color:#94a3b8">No services in your area yet. We will text you as soon as we add coverage.</p>'; el.style.display='block'; return; }
+  el.innerHTML = '<h3 style="margin-bottom:12px">Top Matches in Your Area</h3>' + matches.map(m => `
+    <div class="result-card">
+      <div><h4>${m.name}</h4><p>${m.rating} stars  ${m.reviews} reviews  Est. $${m.est_price}</p></div>
+      <button onclick="bookLead('${lead_id}','${m.partner_id}','${m.name}')">Book Now</button>
+    </div>
+  `).join('');
+  el.style.display = 'block';
+}
+
+async function bookLead(leadId, partnerId, partnerName) {
+  const custEmail = document.getElementById('email').value;
+  try {
+    const res = await fetch(`/api/book`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({lead_id: leadId, partner_id: partnerId})
+    });
+    const data = await res.json();
+    if(data.success) {
+      alert(`Great choice! ${partnerName} will contact you shortly to confirm your booking.`);
+    } else {
+      alert(data.error || 'Something went wrong.');
+    }
+  } catch(e) {
+    alert('Connection error. Please try again.');
+  }
+}
+</script>
+</body>
+</html>

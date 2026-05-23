@@ -1,0 +1,25 @@
+PHONE CALL SCRIPT -- Heavenly Touch Maids
+==================================================
+
+OPENING (10 sec):
+"Hi there, this is Chris Benavides from CleanMatch Houston. We send verified cleaning leads to local maid services in the Houston area. Do you have 60 seconds?"
+
+[If yes]
+
+DISCOVERY (30 sec):
+- "What is your biggest way you get customers right now?"
+- "Do you ever turn down jobs because the timing does not work?"
+- "If I sent you a homeowner tomorrow looking for a standard in your area, what would you charge?"
+
+PITCH (30 sec):
+"We build digital funnels -- SEO, local ads, partner referrals -- to collect homeowners actively looking for a cleaner. When someone submits a quote, we send it straight to partner companies like yours. You see the request instantly. If you want it, click accept. If not, click reject. We only bill when you accept and confirm the job. The fee is 15%."
+
+OBJECTIONS:
+"I already have Yelp" --> "Does Yelp send you leads only when they are ready to book? We send qualified, immediate requests."
+"15% sounds high" --> "It is zero risk. No monthly, no setup. Compare to Thumbtack where you pay per lead -- booked or not."
+
+CLOSE (15 sec):
+"I can activate you in 5 minutes. I will send the partner agreement to your email and give you dashboard access. Sound good?"
+
+FOLLOW-UP TEXT (if they say "call me back"):
+"Hey there, Chris Benavides from CleanMatch. As discussed -- partner agreement attached. Reply YES and I will activate your dashboard today. (713) 555-0199"

@@ -1,0 +1,15 @@
+Facebook Scraper Guide -- Youve Got Maids
+==================================================
+
+1. Go to facebook.com
+2. Search: "Youve Got Maids Houston"
+3. Visit business page --> About tab
+4. Extract:
+   - Email: often listed under "Contact Info"
+   - Phone: listed under "Contact Info"
+   - Website: linked website
+   - Hours: shows if actively managed
+   - Messages: can send FB Messenger DM for free
+
+5. If no email/phone, send FB Messenger DM:
+"Hi! I am building a lead-referral network for Houston cleaning companies. We send you verified leads -- you pay only when you book. Want me to send the partner info? -Chris"

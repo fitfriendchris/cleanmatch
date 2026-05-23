@@ -1,0 +1,6 @@
+Company,Contact Name,City,Zip,Email,Phone,Website,Outreach Date,Template Sent,Reply,Status,Notes
+Sparkle Cleaners,Sarah Johnson,Houston,77001,sarah@sparklecleaners.com,713-555-0101,sparklecleaners.com,2025-01-15,cold_email_v1,,No Reply,
+Top Tier Maids,Mike Torres,Houston,77002,mike@toptiermaids.com,713-555-0102,toptiermaids.com,2025-01-15,follow_up_day_3,,Interested,Requested call
+Fresh Start Cleaning,Aisha Patel,Houston,77004,aisha@freshstart.com,832-555-0103,freshstartcleaning.com,2025-01-16,cold_email_v2,Yes,Onboarded,Sent agreement
+Elite Home Care,James Nguyen,Houston,77005,james@elitehomecare.com,281-555-0104,elitehomecare.com,2025-01-16,cold_email_v1,No,Rejected,Too busy
+,,,,,,,,,,,

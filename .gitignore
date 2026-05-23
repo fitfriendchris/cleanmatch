@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+scripts/houston_emails/*.txt
+scripts/outreach_emails/*.txt
+scripts/**/*.csv
+data/*.db
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+node_modules/
